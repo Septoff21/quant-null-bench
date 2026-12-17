@@ -13,7 +13,7 @@ def _clean_momentum(xs):
 
 
 def _leaky_centered(xs):
-    return [None if i == 0 or i + 1 >= len(xs) else (1.0 if xs[i + 1] > xs[i] else -1.0) for i in range(len(xs))]
+    return [None if i == 0 or i + 1 >= len(xs) else round(xs[i + 1] - xs[i], 6) for i in range(len(xs))]
 
 
 def main() -> None:
